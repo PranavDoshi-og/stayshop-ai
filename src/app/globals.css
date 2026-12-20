@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  /* Color Tokens */
+  --color-primary: #FF385C;
+  --color-primary-hover: #E00B41;
+  --color-canvas: #FFFFFF;
+  --color-surface-soft: #F7F7F7;
+  --color-surface-strong: #F2F2F2;
+  --color-ink: #222222;
+  --color-body: #3F3F3F;
+  --color-muted: #6A6A6A;
+  --color-border: #DDDDDD;
+  --color-border-soft: #EBEBEB;
+
+  /* Typography */
+  --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Shape & Radius */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-image: 14px;
+  --radius-modal: 20px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-floating: 0 2px 6px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--color-border);
+  --shadow-modal: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-sans);
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-ink);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+/* Primary Button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-primary);
+  color: var(--color-canvas);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  transition:
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  transition:
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-surface-soft);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Circular Icon Button */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  transition:
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.icon-btn:hover {
+  background-color: var(--color-surface-strong);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+/* Global Pill Search Bar */
+.search-pill {
+  background-color: var(--color-canvas);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-floating);
+}
+
+/* Floating Modal / Booking Card */
+.surface-modal {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-modal);
+}
