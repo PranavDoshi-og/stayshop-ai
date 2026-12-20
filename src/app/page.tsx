@@ -14,6 +14,7 @@ import {
 import { STAYS, CATEGORIES } from "@/data/stays";
 import { Navbar } from "@/components/Navbar";
 import { StayCard } from "@/components/StayCard";
+import { useCart } from "@/context/CartContext";
 
 interface VibeMatch {
   stayId: string;
@@ -36,6 +37,8 @@ const QUICK_VIBES = [
 ];
 
 export default function HomePage() {
+  const { customStays } = useCart();
+  const allStays = useMemo(() => [...customStays, ...STAYS], [customStays]);
   const [selectedCategory, setSelectedCategory] = useState<string>("All Stays");
   const [searchQuery, setSearchQuery] = useState("");
   const [vibeMatches, setVibeMatches] = useState<VibeMatch[] | null>(null);
@@ -71,7 +74,7 @@ export default function HomePage() {
     if (vibeMatches && vibeMatches.length > 0) {
       return vibeMatches
         .map((m) => ({
-          stay: STAYS.find((s) => s.id === m.stayId),
+          stay: allStays.find((s) => s.id === m.stayId),
           reason: m.reason,
         }))
         .filter((x): x is { stay: (typeof STAYS)[number]; reason: string } =>
@@ -79,7 +82,7 @@ export default function HomePage() {
         );
     }
 
-    return STAYS.filter((stay) => {
+    return allStays.filter((stay) => {
       const matchesCat =
         selectedCategory === "All Stays" || stay.category === selectedCategory;
       const q = searchQuery.trim().toLowerCase();
@@ -90,7 +93,7 @@ export default function HomePage() {
         stay.vibeTags.some((t) => t.toLowerCase().includes(q));
       return matchesCat && matchesText;
     }).map((stay) => ({ stay, reason: undefined }));
-  }, [selectedCategory, searchQuery, vibeMatches]);
+  }, [allStays, selectedCategory, searchQuery, vibeMatches]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-canvas)]">

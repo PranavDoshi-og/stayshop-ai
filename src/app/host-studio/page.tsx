@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import QRCode from "qrcode";
 import {
   Camera,
   Upload,
@@ -8,8 +10,10 @@ import {
   QrCode,
   CheckCircle2,
   AlertCircle,
+  Download,
+  ExternalLink,
 } from "lucide-react";
-import { PRODUCTS, Product } from "@/data/stays";
+import { PRODUCTS, Product, Stay } from "@/data/stays";
 import { Navbar } from "@/components/Navbar";
 import { useCart } from "@/context/CartContext";
 
@@ -36,9 +40,92 @@ export default function HostStudioPage() {
   const [noticeMsg, setNoticeMsg] = useState<string | null>(null);
   const [detected, setDetected] = useState<DetectedItem[]>([]);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
-  const [published, setPublished] = useState(false);
+  const [publishedStayId, setPublishedStayId] = useState<string | null>(null);
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
 
-  const { addItem } = useCart();
+  const { addItem, publishCustomStay } = useCart();
+
+  const buildProductFromDetected = (item: DetectedItem, idx: number, stayId: string): Product => {
+    const matched = item.matchedProductId
+      ? PRODUCTS[item.matchedProductId]
+      : null;
+    if (matched) {
+      return {
+        ...matched,
+        id: `${stayId}-item-${idx}`,
+        name: item.label,
+        price: item.estimatedPrice,
+      };
+    }
+    return {
+      id: `${stayId}-item-${idx}`,
+      name: item.label,
+      brand: item.brandOrStyle || "Host Curated",
+      category: item.category || "Decor",
+      price: item.estimatedPrice,
+      dimensions: "Verified from host photo",
+      hostNote: `Tagged in ${roomName}`,
+      image: previewUrl,
+      affiliateCommissionPct: 12,
+    };
+  };
+
+  const handlePublishRoom = async () => {
+    const slug =
+      roomName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "") || "custom-stay";
+    const stayId = `${slug}-${Date.now().toString(36)}`;
+
+    const products = detected.map((item, idx) =>
+      buildProductFromDetected(item, idx, stayId)
+    );
+    const hotspots = detected.map((item, idx) => ({
+      id: `hs-${stayId}-${idx}`,
+      x: item.x,
+      y: item.y,
+      productId: products[idx].id,
+    }));
+
+    const newStay: Stay = {
+      id: stayId,
+      title: roomName,
+      location: "Host Published Stay",
+      category: "Boutique Studios",
+      vibeTags: ["host curated", "ai tagged", roomName.toLowerCase()],
+      nightlyRate: 295,
+      rating: 5.0,
+      reviewCount: 1,
+      hostName: "You (Host)",
+      hostBadge: "AI-Tagged Stay",
+      description: `Shoppable room published from Host AI Tagger with ${products.length} verified price-tagged items.`,
+      coverImage: previewUrl,
+      rooms: [
+        {
+          id: `room-${stayId}`,
+          name: roomName,
+          image: previewUrl,
+          hotspots,
+        },
+      ],
+    };
+
+    publishCustomStay(newStay, products);
+    setPublishedStayId(stayId);
+
+    try {
+      const targetUrl = `${window.location.origin}/stays/${stayId}`;
+      const qr = await QRCode.toDataURL(targetUrl, {
+        width: 320,
+        margin: 2,
+        color: { dark: "#222222", light: "#FFFFFF" },
+      });
+      setQrDataUrl(qr);
+    } catch {
+      setQrDataUrl(null);
+    }
+  };
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -50,7 +137,8 @@ export default function HostStudioPage() {
       setUploadedDataUrl(url);
       setDetected([]);
       setSelectedIdx(null);
-      setPublished(false);
+      setPublishedStayId(null);
+      setQrDataUrl(null);
       setErrorMsg(null);
       setNoticeMsg(null);
     };
@@ -59,7 +147,8 @@ export default function HostStudioPage() {
 
   const handleAutoTag = async () => {
     setScanning(true);
-    setPublished(false);
+    setPublishedStayId(null);
+    setQrDataUrl(null);
     setErrorMsg(null);
     setNoticeMsg(null);
     try {
@@ -322,24 +411,35 @@ export default function HostStudioPage() {
 
                 <div className="surface-modal p-4">
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-[var(--color-surface-soft)]">
-                      <QrCode className="h-7 w-7 text-[var(--color-ink)]" />
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-control)] bg-[var(--color-surface-soft)]">
+                      {qrDataUrl ? (
+                        <img
+                          src={qrDataUrl}
+                          alt={`QR code for ${roomName}`}
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <QrCode className="h-8 w-8 text-[var(--color-ink)]" />
+                      )}
                     </div>
                     <div className="flex-1">
                       <h4 className="text-xs font-semibold text-[var(--color-ink)]">
-                        Nightstand QR card ready
+                        {publishedStayId
+                          ? "Room published & QR ready"
+                          : "Nightstand QR card ready"}
                       </h4>
                       <p className="text-xs text-[var(--color-muted)]">
-                        Guests scan to open &ldquo;{roomName}&rdquo; and shop
-                        all {detected.length} price-tagged items.
+                        {publishedStayId
+                          ? "Guests can scan this QR code or browse your stay on the home page."
+                          : `Publish to save "${roomName}" and generate a scannable QR code.`}
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={() => setPublished(true)}
+                      onClick={handlePublishRoom}
                       className="btn-secondary w-full px-3.5 py-2 text-xs sm:w-auto"
                     >
-                      {published ? (
+                      {publishedStayId ? (
                         <span className="flex items-center gap-1">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           Published
@@ -349,6 +449,28 @@ export default function HostStudioPage() {
                       )}
                     </button>
                   </div>
+
+                  {publishedStayId && (
+                    <div className="mt-3 flex flex-wrap gap-2 border-t border-[var(--color-border-soft)] pt-3">
+                      {qrDataUrl && (
+                        <a
+                          href={qrDataUrl}
+                          download={`${publishedStayId}-qr.png`}
+                          className="btn-secondary flex-1 px-3 py-2 text-xs"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          Download QR (PNG)
+                        </a>
+                      )}
+                      <Link
+                        href={`/stays/${publishedStayId}`}
+                        className="btn-primary flex-1 px-3 py-2 text-xs"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        View live stay
+                      </Link>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

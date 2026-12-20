@@ -1,7 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
-import { Product } from "@/data/stays";
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { Product, Stay } from "@/data/stays";
 
 export interface CartItem {
   product: Product;
@@ -26,7 +26,14 @@ interface CartContextValue {
   total: number;
   savedStayIds: string[];
   toggleSavedStay: (stayId: string) => void;
+  customStays: Stay[];
+  customProducts: Record<string, Product>;
+  hasLoadedCustomStays: boolean;
+  publishCustomStay: (stay: Stay, products: Product[]) => void;
 }
+
+const STAYS_STORAGE_KEY = "stayshop_custom_stays_v1";
+const PRODUCTS_STORAGE_KEY = "stayshop_custom_products_v1";
 
 const CartContext = createContext<CartContextValue | null>(null);
 
@@ -34,6 +41,48 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [savedStayIds, setSavedStayIds] = useState<string[]>([]);
+  const [customStays, setCustomStays] = useState<Stay[]>([]);
+  const [customProducts, setCustomProducts] = useState<Record<string, Product>>(
+    {}
+  );
+  const [hasLoadedCustomStays, setHasLoadedCustomStays] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedStays = localStorage.getItem(STAYS_STORAGE_KEY);
+      const savedProds = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      if (savedStays) setCustomStays(JSON.parse(savedStays));
+      if (savedProds) setCustomProducts(JSON.parse(savedProds));
+    } catch {
+      // Ignore malformed localStorage
+    } finally {
+      setHasLoadedCustomStays(true);
+    }
+  }, []);
+
+  const publishCustomStay = (stay: Stay, products: Product[]) => {
+    setCustomStays((prev) => {
+      const next = [stay, ...prev.filter((s) => s.id !== stay.id)];
+      try {
+        localStorage.setItem(STAYS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors on large base64 images
+      }
+      return next;
+    });
+    setCustomProducts((prev) => {
+      const next = { ...prev };
+      for (const p of products) {
+        next[p.id] = p;
+      }
+      try {
+        localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
+  };
 
   const addItem = (product: Product, stayTitle: string, hostName: string) => {
     setItems((prev) => {
@@ -121,6 +170,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         total,
         savedStayIds,
         toggleSavedStay,
+        customStays,
+        customProducts,
+        hasLoadedCustomStays,
+        publishCustomStay,
       }}
     >
       {children}

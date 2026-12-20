@@ -21,27 +21,46 @@ export default function StayDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
-  const stay = STAYS.find((s) => s.id === id);
-  if (!stay) notFound();
+  const {
+    addItem,
+    addBundle,
+    customStays,
+    customProducts,
+    hasLoadedCustomStays,
+  } = useCart();
+
+  const allProducts = { ...PRODUCTS, ...customProducts };
+  const stay = [...customStays, ...STAYS].find((s) => s.id === id);
 
   const [activeRoomIdx, setActiveRoomIdx] = useState(0);
   const [selectedHotspotId, setSelectedHotspotId] = useState<string | null>(
-    stay.rooms[0]?.hotspots[0]?.id ?? null
+    stay?.rooms[0]?.hotspots[0]?.id ?? null
   );
   const [booked, setBooked] = useState(false);
   const [addedId, setAddedId] = useState<string | null>(null);
 
-  const { addItem, addBundle } = useCart();
+  if (!stay && !hasLoadedCustomStays) {
+    return (
+      <div className="flex min-h-screen flex-col bg-[var(--color-canvas)]">
+        <Navbar />
+        <main className="mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4 py-16 text-sm text-[var(--color-muted)]">
+          Loading stay...
+        </main>
+      </div>
+    );
+  }
+
+  if (!stay) notFound();
 
   const activeRoom = stay.rooms[activeRoomIdx];
   const roomProducts = activeRoom.hotspots
-    .map((h) => ({ hotspot: h, product: PRODUCTS[h.productId] }))
+    .map((h) => ({ hotspot: h, product: allProducts[h.productId] }))
     .filter((x) => Boolean(x.product));
 
   const roomTotal = roomProducts.reduce((sum, x) => sum + x.product.price, 0);
 
   const handleAdd = (productId: string) => {
-    const product = PRODUCTS[productId];
+    const product = allProducts[productId];
     if (!product) return;
     addItem(product, stay.title, stay.hostName);
     setAddedId(productId);
