@@ -63,14 +63,14 @@ export function StayCard({ stay, aiReason }: StayCardProps) {
           />
         </button>
 
-        {/* Hover Carousel Arrows */}
+        {/* Hover / Touch Carousel Arrows */}
         {photos.length > 1 && (
           <>
             <button
               type="button"
               onClick={prevPhoto}
               aria-label="Previous room photo"
-              className="absolute top-1/2 left-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-canvas)]/90 text-[var(--color-ink)] opacity-0 shadow-sm transition group-hover:opacity-100 hover:bg-[var(--color-canvas)] active:scale-96"
+              className="absolute top-1/2 left-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-canvas)]/90 text-[var(--color-ink)] opacity-90 shadow-sm transition sm:opacity-0 sm:group-hover:opacity-100 hover:bg-[var(--color-canvas)] active:scale-96"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -78,7 +78,7 @@ export function StayCard({ stay, aiReason }: StayCardProps) {
               type="button"
               onClick={nextPhoto}
               aria-label="Next room photo"
-              className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-canvas)]/90 text-[var(--color-ink)] opacity-0 shadow-sm transition group-hover:opacity-100 hover:bg-[var(--color-canvas)] active:scale-96"
+              className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-canvas)]/90 text-[var(--color-ink)] opacity-90 shadow-sm transition sm:opacity-0 sm:group-hover:opacity-100 hover:bg-[var(--color-canvas)] active:scale-96"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

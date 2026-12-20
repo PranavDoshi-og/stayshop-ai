@@ -35,13 +35,13 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-border-soft)] bg-[var(--color-canvas)]">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href="/" className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white">
             <Home className="h-4 w-4" />
           </div>
-          <span className="text-lg font-semibold tracking-[-0.015em] text-[var(--color-ink)]">
+          <span className="text-base font-semibold tracking-[-0.015em] text-[var(--color-ink)] sm:text-lg">
             StayShop
           </span>
         </Link>
@@ -49,11 +49,11 @@ export function Navbar({
         {/* Sentence-case Navigation */}
         <nav
           aria-label="Primary"
-          className="order-3 flex w-full items-center justify-center gap-2 border-t border-[var(--color-border-soft)] pt-3 md:order-2 md:w-auto md:border-none md:pt-0"
+          className="no-scrollbar order-3 flex w-full items-center justify-start gap-1.5 overflow-x-auto border-t border-[var(--color-border-soft)] pt-2.5 sm:justify-center sm:gap-2 md:order-2 md:w-auto md:border-none md:pt-0"
         >
           <Link
             href="/"
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+            className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition sm:px-4 sm:py-2 sm:text-sm ${
               pathname === "/" || pathname.startsWith("/stays")
                 ? "bg-[var(--color-surface-soft)] font-semibold text-[var(--color-ink)]"
                 : "text-[var(--color-muted)] hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-ink)]"
@@ -63,7 +63,7 @@ export function Navbar({
           </Link>
           <Link
             href="/ai-studio"
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+            className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition sm:px-4 sm:py-2 sm:text-sm ${
               pathname === "/ai-studio"
                 ? "bg-[var(--color-surface-soft)] font-semibold text-[var(--color-ink)]"
                 : "text-[var(--color-muted)] hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-ink)]"
@@ -73,7 +73,7 @@ export function Navbar({
           </Link>
           <Link
             href="/host-studio"
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+            className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition sm:px-4 sm:py-2 sm:text-sm ${
               pathname === "/host-studio"
                 ? "bg-[var(--color-surface-soft)] font-semibold text-[var(--color-ink)]"
                 : "text-[var(--color-muted)] hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-ink)]"
@@ -84,7 +84,7 @@ export function Navbar({
         </nav>
 
         {/* Right Actions */}
-        <div className="order-2 flex items-center gap-3 md:order-3">
+        <div className="order-2 flex items-center gap-2 sm:gap-3 md:order-3">
           <div
             className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[var(--color-ink)] sm:flex"
             title="Saved stays"
@@ -102,7 +102,7 @@ export function Navbar({
           <button
             type="button"
             onClick={openCart}
-            className="btn-secondary rounded-full! px-4 py-2 text-sm"
+            className="btn-secondary rounded-full! px-3.5 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm"
           >
             <ShoppingBag className="h-4 w-4" />
             <span>Cart</span>
@@ -117,10 +117,10 @@ export function Navbar({
 
       {/* Global Segmented Pill Search Bar */}
       {pathname === "/" && (
-        <div className="mx-auto max-w-3xl px-6 pb-5">
+        <div className="mx-auto max-w-3xl px-4 pb-4 sm:px-6 sm:pb-5">
           <form
             onSubmit={handleSubmit}
-            className="search-pill flex items-center p-2 pl-6"
+            className="search-pill flex items-center p-1.5 pl-4 sm:p-2 sm:pl-6"
           >
             <div className="flex-1 pr-4">
               <label

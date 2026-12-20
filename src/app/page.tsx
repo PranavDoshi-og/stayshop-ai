@@ -109,7 +109,7 @@ export default function HomePage() {
 
       {/* Airbnb-style Icon + Underline Category Strip */}
       <div className="border-b border-[var(--color-border-soft)] bg-[var(--color-canvas)]">
-        <div className="mx-auto flex max-w-7xl items-center gap-8 overflow-x-auto px-6 lg:px-8">
+        <div className="no-scrollbar mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 sm:gap-8 sm:px-6 lg:px-8">
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat && !vibeMatches;
             const Icon = CATEGORY_ICONS[cat] ?? Compass;
@@ -136,11 +136,11 @@ export default function HomePage() {
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Clean Intro Band with 1-click Vibe Chips */}
-        <section className="mb-10 flex flex-col justify-between gap-6 rounded-[var(--radius-modal)] border border-[var(--color-border-soft)] bg-[var(--color-surface-soft)] p-6 sm:p-8 lg:flex-row lg:items-center">
+        <section className="mb-8 flex flex-col justify-between gap-5 rounded-[var(--radius-modal)] border border-[var(--color-border-soft)] bg-[var(--color-surface-soft)] p-5 sm:mb-10 sm:gap-6 sm:p-8 lg:flex-row lg:items-center">
           <div className="max-w-xl">
-            <h1 className="text-2xl font-semibold text-[var(--color-ink)] sm:text-[28px]">
+            <h1 className="text-xl font-semibold text-[var(--color-ink)] sm:text-[28px]">
               Book the stay. Shop the exact bed, lamp &amp; coffee bar.
             </h1>
             <p className="mt-2 text-sm text-[var(--color-body)]">
@@ -160,14 +160,17 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Link href="/ai-studio" className="btn-primary px-5 py-3 text-sm">
+          <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
+            <Link
+              href="/ai-studio"
+              className="btn-primary w-full px-5 py-3 text-sm sm:w-auto"
+            >
               Put stay in my home
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/host-studio"
-              className="btn-secondary px-5 py-3 text-sm"
+              className="btn-secondary w-full px-5 py-3 text-sm sm:w-auto"
             >
               Host AI tagger
             </Link>

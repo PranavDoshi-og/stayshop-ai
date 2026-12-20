@@ -129,13 +129,13 @@ export default function HostStudioPage() {
     <div className="flex min-h-screen flex-col bg-[var(--color-canvas)]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[var(--color-muted)]">
               Host onboarding automation
             </p>
-            <h1 className="mt-1.5 text-3xl font-semibold text-[var(--color-ink)]">
+            <h1 className="mt-1.5 text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
               Host AI room auto-tagger
             </h1>
             <p className="mt-2 text-sm text-[var(--color-body)]">
@@ -149,7 +149,7 @@ export default function HostStudioPage() {
             type="button"
             onClick={handleAutoTag}
             disabled={scanning}
-            className="btn-primary px-5 py-3 text-sm"
+            className="btn-primary w-full px-5 py-3 text-sm sm:w-auto"
           >
             <Camera className="h-4 w-4" />
             {scanning ? "Scanning image..." : "Scan & tag price pins"}
@@ -173,15 +173,15 @@ export default function HostStudioPage() {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Interactive Preview with Price-Tag Pins */}
           <div className="space-y-4 lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <input
                 type="text"
                 value={roomName}
                 onChange={(e) => setRoomName(e.target.value)}
-                className="rounded-[var(--radius-control)] border border-[var(--color-border)] px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] focus:border-[var(--color-ink)] focus:outline-none"
+                className="w-full rounded-[var(--radius-control)] border border-[var(--color-border)] px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] focus:border-[var(--color-ink)] focus:outline-none sm:w-auto sm:min-w-64"
                 aria-label="Room name"
               />
-              <label className="btn-secondary cursor-pointer px-4 py-2 text-xs">
+              <label className="btn-secondary w-full cursor-pointer px-4 py-2 text-xs sm:w-auto">
                 <Upload className="h-4 w-4" />
                 Upload room photo
                 <input
@@ -321,8 +321,8 @@ export default function HostStudioPage() {
                 })}
 
                 <div className="surface-modal p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-[var(--radius-control)] bg-[var(--color-surface-soft)]">
+                  <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-[var(--color-surface-soft)]">
                       <QrCode className="h-7 w-7 text-[var(--color-ink)]" />
                     </div>
                     <div className="flex-1">
@@ -337,7 +337,7 @@ export default function HostStudioPage() {
                     <button
                       type="button"
                       onClick={() => setPublished(true)}
-                      className="btn-secondary px-3.5 py-2 text-xs"
+                      className="btn-secondary w-full px-3.5 py-2 text-xs sm:w-auto"
                     >
                       {published ? (
                         <span className="flex items-center gap-1">

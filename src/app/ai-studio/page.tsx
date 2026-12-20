@@ -79,12 +79,12 @@ function AIStudioInner() {
     <div className="flex min-h-screen flex-col bg-[var(--color-canvas)]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="mb-8 max-w-2xl">
           <p className="text-xs font-medium text-[var(--color-muted)]">
             AI room-to-room restyler
           </p>
-          <h1 className="mt-1.5 text-3xl font-semibold text-[var(--color-ink)]">
+          <h1 className="mt-1.5 text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
             Put this stay in my home
           </h1>
           <p className="mt-2 text-sm text-[var(--color-body)]">
@@ -230,7 +230,7 @@ function AIStudioInner() {
                 </div>
 
                 <div>
-                  <div className="mb-3 flex items-center justify-between">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                     <h3 className="text-sm font-semibold text-[var(--color-ink)]">
                       Recommended bundle ({recommendedProducts.length} items · $
                       {bundleTotal.toLocaleString()})
@@ -244,7 +244,7 @@ function AIStudioInner() {
                           selectedStay.hostName
                         )
                       }
-                      className="btn-primary px-4 py-2 text-xs"
+                      className="btn-primary w-full px-4 py-2 text-xs sm:w-auto"
                     >
                       <ShoppingBag className="h-3.5 w-3.5" />
                       Add all to cart

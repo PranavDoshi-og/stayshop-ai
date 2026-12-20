@@ -52,7 +52,7 @@ export default function StayDetailPage({
     <div className="flex min-h-screen flex-col bg-[var(--color-canvas)]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Back + Title */}
         <div className="mb-6">
           <Link
@@ -89,7 +89,7 @@ export default function StayDetailPage({
 
             <Link
               href={`/ai-studio?stay=${stay.id}`}
-              className="btn-secondary px-4 py-2.5 text-sm"
+              className="btn-secondary w-full px-4 py-2.5 text-sm sm:w-auto"
             >
               Preview this stay in my home
             </Link>
@@ -97,7 +97,7 @@ export default function StayDetailPage({
         </div>
 
         {/* Room Switcher Tabs */}
-        <div className="mb-6 flex items-center gap-2 overflow-x-auto">
+        <div className="no-scrollbar mb-6 flex items-center gap-2 overflow-x-auto">
           {stay.rooms.map((room, idx) => (
             <button
               key={room.id}
@@ -209,7 +209,7 @@ export default function StayDetailPage({
 
           {/* Right Panel: Tagged Products */}
           <div className="flex flex-col gap-4 lg:col-span-5">
-            <div className="flex items-center justify-between rounded-[var(--radius-card)] border border-[var(--color-border-soft)] bg-[var(--color-surface-soft)] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--color-border-soft)] bg-[var(--color-surface-soft)] p-4">
               <div>
                 <h2 className="text-sm font-semibold text-[var(--color-ink)]">
                   Shop {activeRoom.name}

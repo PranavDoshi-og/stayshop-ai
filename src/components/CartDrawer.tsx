@@ -35,7 +35,7 @@ export function CartDrawer() {
         className="flex h-full w-full max-w-md flex-col bg-[var(--color-canvas)]"
         style={{ boxShadow: "var(--shadow-modal)" }}
       >
-        <div className="flex items-center justify-between border-b border-[var(--color-border-soft)] px-6 py-5">
+        <div className="flex items-center justify-between border-b border-[var(--color-border-soft)] px-4 py-4 sm:px-6 sm:py-5">
           <div>
             <h2 className="text-lg font-semibold text-[var(--color-ink)]">
               Your stay cart
@@ -54,7 +54,7 @@ export function CartDrawer() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
           {checkedOut ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <CheckCircle2 className="mb-3 h-12 w-12 text-[var(--color-ink)]" />
@@ -140,7 +140,7 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && !checkedOut && (
-          <div className="border-t border-[var(--color-border-soft)] bg-[var(--color-surface-soft)] px-6 py-5">
+          <div className="border-t border-[var(--color-border-soft)] bg-[var(--color-surface-soft)] px-4 py-4 sm:px-6 sm:py-5">
             <div className="space-y-2 text-sm">
               <div className="flex justify-between text-[var(--color-body)]">
                 <span>Subtotal</span>
